@@ -1,0 +1,16 @@
+---
+import type { SkillBlock } from '../data/skills';
+
+interface Props {
+    block: SkillBlock;
+}
+
+const { block } = Astro.props;
+---
+
+<div class="skill-block reveal">
+    <h3>{block.category}</h3>
+    <div class="tag-group">
+        {block.tags.map((tag) => <span class="tag">{tag}</span>)}
+    </div>
+</div>

@@ -1,0 +1,14 @@
+---
+import { experience } from '../data/experience';
+import TimelineItem from './TimelineItem.astro';
+---
+
+<section id="experience" class="section section-dark">
+    <div class="container">
+        <div class="section-label">Experience</div>
+        <h2 class="section-title">Professional history</h2>
+        <div class="timeline">
+            {experience.map((item) => <TimelineItem item={item} />)}
+        </div>
+    </div>
+</section>

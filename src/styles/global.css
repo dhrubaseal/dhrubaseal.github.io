@@ -667,6 +667,11 @@ ul { list-style: none; }
 
 .project-link:hover { gap: 0.75rem; }
 
+.project-link-private {
+    color: var(--text-muted);
+    cursor: default;
+}
+
 /* ── EDUCATION ────────────────────────────────────────── */
 
 .education-card {

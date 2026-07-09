@@ -1,0 +1,14 @@
+---
+import { skills } from '../data/skills';
+import SkillBlock from './SkillBlock.astro';
+---
+
+<section id="skills" class="section section-light">
+    <div class="container">
+        <div class="section-label">Skills</div>
+        <h2 class="section-title">Technical expertise</h2>
+        <div class="skills-grid">
+            {skills.map((block) => <SkillBlock block={block} />)}
+        </div>
+    </div>
+</section>
