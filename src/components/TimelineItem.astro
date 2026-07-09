@@ -18,8 +18,17 @@ const { item } = Astro.props;
             </div>
             <span class="timeline-date">{item.dateRange}</span>
         </div>
-        <ul class="timeline-bullets">
-            {item.bullets.map((bullet) => <li>{bullet}</li>)}
-        </ul>
+        {item.emphasis === 'muted' ? (
+            <details class="timeline-details">
+                <summary>Show role details</summary>
+                <ul class="timeline-bullets">
+                    {item.bullets.map((bullet) => <li>{bullet}</li>)}
+                </ul>
+            </details>
+        ) : (
+            <ul class="timeline-bullets">
+                {item.bullets.map((bullet) => <li>{bullet}</li>)}
+            </ul>
+        )}
     </div>
 </div>

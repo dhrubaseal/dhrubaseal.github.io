@@ -1,5 +1,5 @@
 ---
-import { skills } from '../data/skills';
+import { skillClusters } from '../data/skills';
 import SkillBlock from './SkillBlock.astro';
 ---
 
@@ -7,8 +7,15 @@ import SkillBlock from './SkillBlock.astro';
     <div class="container">
         <div class="section-label">Skills</div>
         <h2 class="section-title">Technical expertise</h2>
-        <div class="skills-grid">
-            {skills.map((block) => <SkillBlock block={block} />)}
+        <div class="skills-clusters">
+            {skillClusters.map((cluster) => (
+                <div class="skills-cluster reveal">
+                    <h3 class="skills-cluster-name">{cluster.name}</h3>
+                    <div class="skills-grid">
+                        {cluster.blocks.map((block) => <SkillBlock block={block} />)}
+                    </div>
+                </div>
+            ))}
         </div>
     </div>
 </section>
