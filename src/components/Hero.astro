@@ -1,4 +1,5 @@
 ---
+import { Icon } from 'astro-icon/components';
 import { site } from '../data/site';
 ---
 
@@ -11,24 +12,24 @@ import { site } from '../data/site';
         <div class="hero-actions">
             <a href="#experience" class="btn btn-primary">View My Work</a>
             <a href={site.cvPath} download class="btn btn-ghost">
-                <i class="fas fa-download"></i> Download CV
+                <Icon name="fa6-solid:download" /> Download CV
             </a>
             <a href="#contact" class="btn btn-ghost">Get in Touch</a>
         </div>
         <div class="hero-links">
             <a href={site.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub">
-                <i class="fab fa-github"></i>
+                <Icon name="fa6-brands:github" />
             </a>
             <a href={site.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
-                <i class="fab fa-linkedin-in"></i>
+                <Icon name="fa6-brands:linkedin-in" />
             </a>
             <a href={`mailto:${site.email}`} aria-label="Email">
-                <i class="fas fa-envelope"></i>
+                <Icon name="fa6-solid:envelope" />
             </a>
         </div>
     </div>
     <div class="hero-scroll">
         <span>Scroll</span>
-        <i class="fas fa-chevron-down"></i>
+        <Icon name="fa6-solid:chevron-down" />
     </div>
 </section>

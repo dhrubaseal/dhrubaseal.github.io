@@ -428,7 +428,7 @@ ul { list-style: none; }
     border-color: rgba(59,130,246,0.25);
 }
 
-.cert-list li i {
+.cert-list li svg {
     color: var(--accent);
     margin-top: 0.15rem;
     flex-shrink: 0;
@@ -760,7 +760,7 @@ ul { list-style: none; }
     transition: var(--transition);
 }
 
-.contact-card i { font-size: 1rem; color: var(--accent); }
+.contact-card svg { font-size: 1rem; color: var(--accent); }
 
 .contact-card:hover {
     background: rgba(255,255,255,0.1);

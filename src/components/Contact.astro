@@ -1,4 +1,5 @@
 ---
+import { Icon } from 'astro-icon/components';
 import { site } from '../data/site';
 ---
 
@@ -9,19 +10,19 @@ import { site } from '../data/site';
         <p class="contact-sub">Open to opportunities and collaborations. Feel free to reach out.</p>
         <div class="contact-grid">
             <a href={`mailto:${site.email}`} class="contact-card">
-                <i class="fas fa-envelope"></i>
+                <Icon name="fa6-solid:envelope" />
                 <span>{site.email}</span>
             </a>
             <a href={site.github} target="_blank" rel="noopener noreferrer" class="contact-card">
-                <i class="fab fa-github"></i>
+                <Icon name="fa6-brands:github" />
                 <span>github.com/dhrubaseal</span>
             </a>
             <a href={site.linkedin} target="_blank" rel="noopener noreferrer" class="contact-card">
-                <i class="fab fa-linkedin-in"></i>
+                <Icon name="fa6-brands:linkedin-in" />
                 <span>linkedin.com/in/dhrubaseal</span>
             </a>
             <a href={site.cvPath} download class="contact-card">
-                <i class="fas fa-file-arrow-down"></i>
+                <Icon name="fa6-solid:file-arrow-down" />
                 <span>Download CV (PDF)</span>
             </a>
         </div>
