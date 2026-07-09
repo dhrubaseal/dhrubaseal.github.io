@@ -22,6 +22,7 @@ jspm_packages/
 dist/
 build/
 out/
+.astro/
 
 # Debug logs
 npm-debug.log*
