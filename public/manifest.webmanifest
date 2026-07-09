@@ -1,0 +1,23 @@
+{
+    "name": "Dhruba Jyoti Seal — AI Engineer",
+    "short_name": "Dhruba Seal",
+    "description": "Dhruba Jyoti Seal - Artificial Intelligence Engineer specializing in AI systems, Cyber Security, Machine Learning, Computer Vision, and NLP",
+    "start_url": "/",
+    "scope": "/",
+    "display": "standalone",
+    "background_color": "#0a131f",
+    "theme_color": "#0a131f",
+    "icons": [
+        {
+            "src": "/apple-touch-icon.png",
+            "sizes": "180x180",
+            "type": "image/png"
+        },
+        {
+            "src": "/icon-512.png",
+            "sizes": "512x512",
+            "type": "image/png",
+            "purpose": "any maskable"
+        }
+    ]
+}

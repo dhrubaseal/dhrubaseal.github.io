@@ -1,0 +1,22 @@
+export const site = {
+    name: 'Dhruba Jyoti Seal',
+    role: 'Artificial Intelligence Engineer',
+    tagline: 'Building intelligent systems at the intersection of Artificial Intelligence and Cyber Security',
+    description: 'Dhruba Jyoti Seal - Artificial Intelligence Engineer specializing in AI systems, Cyber Security, Machine Learning, Computer Vision, and NLP',
+    url: 'https://dhrubaseal.github.io',
+    email: 'dhrubaseal@gmail.com',
+    github: 'https://github.com/dhrubaseal',
+    linkedin: 'https://www.linkedin.com/in/dhrubaseal',
+    cvPath: '/documents/dhruba_jyoti_seal_curriculum_vitae.pdf',
+    ogImage: '/og-image.png',
+    themeColor: '#0a131f',
+    alumniOf: 'West Bengal University of Technology',
+    knowsAbout: [
+        'Large Language Models',
+        'Retrieval-Augmented Generation',
+        'Cyber Security',
+        'Machine Learning',
+        'Computer Vision',
+        'Natural Language Processing',
+    ],
+};

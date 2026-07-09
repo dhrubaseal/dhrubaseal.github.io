@@ -12,6 +12,7 @@
     --surface-3:  rgba(255,255,255,0.07);
     --accent:     #3b82f6;
     --accent-dim: #1e40af;
+    --accent-2:   #22d3ee;
     --white:      #ffffff;
     --off-white:  #0e1c2e;
     --text:       #e8edf4;
@@ -25,6 +26,9 @@
     --shadow-sm:  0 1px 3px rgba(0,0,0,0.3), 0 1px 2px rgba(0,0,0,0.2);
     --shadow:     0 4px 16px rgba(0,0,0,0.35), 0 1px 4px rgba(0,0,0,0.2);
     --shadow-lg:  0 12px 40px rgba(0,0,0,0.45), 0 4px 12px rgba(0,0,0,0.3);
+    --font-sans:  'Inter Variable', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    --font-display: 'Sora', sans-serif;
+    --font-mono:  'JetBrains Mono', 'SFMono-Regular', Menlo, monospace;
 }
 
 html {
@@ -33,7 +37,7 @@ html {
 }
 
 body {
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    font-family: var(--font-sans);
     font-size: 16px;
     line-height: 1.7;
     color: var(--text);
@@ -103,7 +107,7 @@ ul { list-style: none; }
     display: inline-flex;
     align-items: center;
     gap: 0.55rem;
-    font-family: 'Sora', sans-serif;
+    font-family: var(--font-display);
     font-size: 1.1rem;
     font-weight: 700;
     letter-spacing: 0.05em;
@@ -208,29 +212,39 @@ ul { list-style: none; }
 .hero-bg {
     position: absolute;
     inset: 0;
-    background:
-        radial-gradient(ellipse 80% 60% at 50% 0%, rgba(59,130,246,0.15) 0%, transparent 70%),
-        radial-gradient(ellipse 50% 50% at 80% 80%, rgba(30,64,175,0.12) 0%, transparent 60%);
+    width: 100%;
+    height: 100%;
     pointer-events: none;
 }
 
-.hero-content {
+.hero-grid {
     position: relative;
     z-index: 1;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 3rem;
+    align-items: center;
+    max-width: 1100px;
+    width: 100%;
+    margin: 0 auto;
+}
+
+.hero-content {
     max-width: 780px;
 }
 
 .hero-eyebrow {
+    font-family: var(--font-mono);
     font-size: 0.8rem;
-    font-weight: 600;
+    font-weight: 500;
     letter-spacing: 0.18em;
     text-transform: uppercase;
-    color: var(--accent);
+    color: var(--accent-2);
     margin-bottom: 1.25rem;
 }
 
 .hero-name {
-    font-family: 'Sora', sans-serif;
+    font-family: var(--font-display);
     font-size: clamp(2.6rem, 6vw, 4.2rem);
     font-weight: 700;
     color: var(--white);
@@ -253,6 +267,64 @@ ul { list-style: none; }
     justify-content: center;
     flex-wrap: wrap;
     margin-bottom: 2.5rem;
+}
+
+.hero-visual {
+    display: none;
+}
+
+.terminal {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-lg);
+    overflow: hidden;
+    text-align: left;
+}
+
+.terminal-bar {
+    display: flex;
+    gap: 0.4rem;
+    padding: 0.75rem 1rem;
+    background: rgba(255,255,255,0.04);
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+
+.terminal-bar span {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.15);
+}
+
+.terminal-body {
+    padding: 1.5rem;
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    line-height: 1.9;
+}
+
+.terminal-prompt {
+    color: var(--accent-2);
+    margin-right: 0.5rem;
+}
+
+.terminal-out {
+    color: var(--text-mid);
+    margin: 0 0 0.75rem 1.2rem;
+}
+
+.terminal-cursor {
+    display: inline-block;
+    width: 7px;
+    height: 1rem;
+    background: var(--accent-2);
+    vertical-align: text-bottom;
+    animation: blink 1.1s step-end infinite;
+}
+
+@keyframes blink {
+    50% { opacity: 0; }
 }
 
 .btn {
@@ -338,6 +410,24 @@ ul { list-style: none; }
     50%       { transform: translateX(-50%) translateY(6px); }
 }
 
+@media (min-width: 1000px) {
+    .hero { text-align: left; }
+
+    .hero-grid {
+        grid-template-columns: 1.1fr 0.9fr;
+        gap: 4rem;
+    }
+
+    .hero-content { max-width: none; }
+
+    .hero-tagline { margin: 0 0 2.5rem; }
+
+    .hero-actions,
+    .hero-links { justify-content: flex-start; }
+
+    .hero-visual { display: block; }
+}
+
 /* ── SECTIONS ─────────────────────────────────────────── */
 
 .section {
@@ -358,16 +448,17 @@ ul { list-style: none; }
 }
 
 .section-label {
+    font-family: var(--font-mono);
     font-size: 0.72rem;
-    font-weight: 700;
+    font-weight: 500;
     letter-spacing: 0.2em;
     text-transform: uppercase;
-    color: var(--accent);
+    color: var(--accent-2);
     margin-bottom: 0.75rem;
 }
 
 .section-title {
-    font-family: 'Sora', sans-serif;
+    font-family: var(--font-display);
     font-size: clamp(1.75rem, 3.5vw, 2.4rem);
     font-weight: 700;
     letter-spacing: -0.02em;
@@ -377,7 +468,7 @@ ul { list-style: none; }
 }
 
 .section-dark .section-label,
-.section-contact .section-label { color: var(--accent); }
+.section-contact .section-label { color: var(--accent-2); }
 
 /* ── ABOUT ────────────────────────────────────────────── */
 
@@ -428,7 +519,7 @@ ul { list-style: none; }
     border-color: rgba(59,130,246,0.25);
 }
 
-.cert-list li i {
+.cert-list li svg {
     color: var(--accent);
     margin-top: 0.15rem;
     flex-shrink: 0;
@@ -502,13 +593,15 @@ ul { list-style: none; }
 }
 
 .company {
+    font-family: var(--font-display);
     font-size: 0.875rem;
     color: var(--accent);
-    font-weight: 500;
+    font-weight: 600;
 }
 
 .timeline-date {
-    font-size: 0.78rem;
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
     font-weight: 500;
     color: rgba(255,255,255,0.4);
     white-space: nowrap;
@@ -546,7 +639,64 @@ ul { list-style: none; }
     opacity: 0.6;
 }
 
+.timeline-item[data-emphasis="muted"] .timeline-card {
+    padding: 1.25rem 1.5rem;
+    background: rgba(255,255,255,0.02);
+}
+
+.timeline-item[data-emphasis="muted"] .timeline-header {
+    margin-bottom: 0;
+}
+
+.timeline-item[data-emphasis="muted"] .timeline-header h3 {
+    font-size: 0.92rem;
+    color: var(--text-mid);
+}
+
+.timeline-item[data-emphasis="muted"] .timeline-marker {
+    background: var(--text-muted);
+    box-shadow: 0 0 0 1px var(--text-muted);
+}
+
+.timeline-details summary {
+    cursor: pointer;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    margin-top: 1rem;
+    list-style: none;
+}
+
+.timeline-details summary::-webkit-details-marker { display: none; }
+
+.timeline-details summary::before {
+    content: '▸ ';
+}
+
+.timeline-details[open] summary::before {
+    content: '▾ ';
+}
+
+.timeline-details .timeline-bullets {
+    margin-top: 1rem;
+}
+
 /* ── SKILLS ───────────────────────────────────────────── */
+
+.skills-clusters {
+    display: flex;
+    flex-direction: column;
+    gap: 2.5rem;
+}
+
+.skills-cluster-name {
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--accent);
+    letter-spacing: 0.04em;
+    margin-bottom: 1.25rem;
+}
 
 .skills-grid {
     display: grid;
@@ -586,7 +736,8 @@ ul { list-style: none; }
 }
 
 .tag {
-    font-size: 0.8rem;
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
     font-weight: 500;
     padding: 0.3rem 0.75rem;
     background: rgba(59,130,246,0.12);
@@ -647,6 +798,24 @@ ul { list-style: none; }
     line-height: 1.4;
 }
 
+.project-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+}
+
+.project-tag {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    font-weight: 500;
+    padding: 0.2rem 0.6rem;
+    background: rgba(34,211,238,0.1);
+    color: var(--accent-2);
+    border-radius: 100px;
+    border: 1px solid rgba(34,211,238,0.25);
+    letter-spacing: 0.01em;
+}
+
 .project-card p {
     font-size: 0.9rem;
     color: rgba(255,255,255,0.55);
@@ -666,6 +835,11 @@ ul { list-style: none; }
 }
 
 .project-link:hover { gap: 0.75rem; }
+
+.project-link-private {
+    color: var(--text-muted);
+    cursor: default;
+}
 
 /* ── EDUCATION ────────────────────────────────────────── */
 
@@ -755,7 +929,7 @@ ul { list-style: none; }
     transition: var(--transition);
 }
 
-.contact-card i { font-size: 1rem; color: var(--accent); }
+.contact-card svg { font-size: 1rem; color: var(--accent); }
 
 .contact-card:hover {
     background: rgba(255,255,255,0.1);

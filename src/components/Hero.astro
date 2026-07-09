@@ -1,0 +1,76 @@
+---
+import { Icon } from 'astro-icon/components';
+import { site } from '../data/site';
+---
+
+<section id="home" class="hero">
+    <svg class="hero-bg" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+        <defs>
+            <radialGradient id="hero-glow" cx="50%" cy="0%" r="75%">
+                <stop offset="0%" stop-color="#3b82f6" stop-opacity="0.18"/>
+                <stop offset="70%" stop-color="#3b82f6" stop-opacity="0"/>
+            </radialGradient>
+        </defs>
+        <rect width="1200" height="800" fill="url(#hero-glow)"/>
+        <g stroke="#3b82f6" stroke-opacity="0.18" stroke-width="1.5" fill="none">
+            <path d="M0 120 H260 L320 180 H620 L680 120 H1200"/>
+            <path d="M0 620 H180 L240 560 H520 L580 620 H900 L960 680 H1200"/>
+            <path d="M120 0 V90 L180 150 V400"/>
+            <path d="M1040 0 V140 L980 200 V500 L1040 560 V800"/>
+        </g>
+        <g fill="#22d3ee" fill-opacity="0.5">
+            <circle cx="320" cy="180" r="4"/>
+            <circle cx="680" cy="120" r="4"/>
+            <circle cx="240" cy="560" r="4"/>
+            <circle cx="580" cy="620" r="4"/>
+            <circle cx="180" cy="150" r="4"/>
+            <circle cx="980" cy="200" r="4"/>
+        </g>
+    </svg>
+    <div class="hero-grid">
+        <div class="hero-content">
+            <p class="hero-eyebrow">{site.role}</p>
+            <h1 class="hero-name">{site.name}</h1>
+            <p class="hero-tagline">{site.tagline}</p>
+            <div class="hero-actions">
+                <a href="#experience" class="btn btn-primary">View My Work</a>
+                <a href={site.cvPath} download class="btn btn-ghost">
+                    <Icon name="fa6-solid:download" /> Download CV
+                </a>
+                <a href="#contact" class="btn btn-ghost">Get in Touch</a>
+            </div>
+            <div class="hero-links">
+                <a href={site.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+                    <Icon name="fa6-brands:github" />
+                </a>
+                <a href={site.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+                    <Icon name="fa6-brands:linkedin-in" />
+                </a>
+                <a href={`mailto:${site.email}`} aria-label="Email">
+                    <Icon name="fa6-solid:envelope" />
+                </a>
+            </div>
+        </div>
+        <div class="hero-visual" aria-hidden="true">
+            <div class="terminal">
+                <div class="terminal-bar">
+                    <span></span><span></span><span></span>
+                </div>
+                <div class="terminal-body">
+                    <p><span class="terminal-prompt">$</span> whoami</p>
+                    <p class="terminal-out">dhruba-jyoti-seal</p>
+                    <p><span class="terminal-prompt">$</span> cat role.txt</p>
+                    <p class="terminal-out">AI Engineer @ Ampcus Cyber</p>
+                    <p><span class="terminal-prompt">$</span> ai --focus</p>
+                    <p class="terminal-out">RAG · LangGraph · MCP</p>
+                    <p class="terminal-out">AWS Security · Threat Intel</p>
+                    <p><span class="terminal-prompt">$</span> <span class="terminal-cursor"></span></p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="hero-scroll">
+        <span>Scroll</span>
+        <Icon name="fa6-solid:chevron-down" />
+    </div>
+</section>

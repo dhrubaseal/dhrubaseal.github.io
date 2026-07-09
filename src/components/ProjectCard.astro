@@ -1,0 +1,28 @@
+---
+import { Icon } from 'astro-icon/components';
+import type { Project } from '../data/projects';
+
+interface Props {
+    project: Project;
+}
+
+const { project } = Astro.props;
+---
+
+<div class="project-card reveal">
+    <div class="project-icon"><Icon name={`fa6-solid:${project.icon}`} /></div>
+    <h3>{project.title}</h3>
+    <div class="project-tags">
+        {project.tags.map((tag) => <span class="project-tag">{tag}</span>)}
+    </div>
+    <p>{project.description}</p>
+    {project.href ? (
+        <a href={project.href} target="_blank" rel="noopener noreferrer" class="project-link">
+            <Icon name="fa6-brands:github" /> View on GitHub
+        </a>
+    ) : (
+        <span class="project-link project-link-private">
+            <Icon name="fa6-solid:lock" /> Private repository
+        </span>
+    )}
+</div>

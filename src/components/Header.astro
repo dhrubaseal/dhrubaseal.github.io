@@ -1,0 +1,58 @@
+---
+import { site } from '../data/site';
+---
+
+<header class="site-header" id="site-header">
+    <nav class="nav-inner">
+        <a href="#home" class="nav-logo" aria-label={`${site.name} — home`}>
+            <svg class="nav-logo-mark" viewBox="0 0 64 64" fill="none" aria-hidden="true" focusable="false">
+                <path d="M32 4 L54.5 17 L54.5 47 L32 60 L9.5 47 L9.5 17 Z" fill="#3b82f6" fill-opacity="0.06" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/>
+                <g stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M24 21 L24 43"/>
+                    <path d="M24 21 L43 32"/>
+                    <path d="M24 43 L43 32"/>
+                </g>
+                <circle cx="24" cy="21" r="3.6" fill="currentColor"/>
+                <circle cx="24" cy="43" r="3.6" fill="currentColor"/>
+                <circle cx="43" cy="32" r="4.6" fill="currentColor"/>
+            </svg>
+            <span class="nav-logo-text">DJS</span>
+        </a>
+        <button class="nav-toggle" id="nav-toggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="nav-links">
+            <span></span><span></span><span></span>
+        </button>
+        <ul class="nav-links" id="nav-links">
+            <li><a href="#about">About</a></li>
+            <li><a href="#experience">Experience</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#portfolio">Portfolio</a></li>
+            <li><a href="#education">Education</a></li>
+            <li><a href="#contact" class="nav-cta">Contact</a></li>
+        </ul>
+    </nav>
+</header>
+
+<script>
+    const yearEl = document.getElementById('current-year');
+    if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+
+    const header = document.getElementById('site-header');
+    window.addEventListener('scroll', () => {
+        header?.classList.toggle('scrolled', window.scrollY > 40);
+    }, { passive: true });
+
+    const toggle = document.getElementById('nav-toggle');
+    const navLinks = document.getElementById('nav-links');
+
+    toggle?.addEventListener('click', () => {
+        const open = navLinks?.classList.toggle('open');
+        toggle.setAttribute('aria-expanded', String(open));
+    });
+
+    navLinks?.querySelectorAll('a').forEach((link) => {
+        link.addEventListener('click', () => {
+            navLinks.classList.remove('open');
+            toggle?.setAttribute('aria-expanded', 'false');
+        });
+    });
+</script>

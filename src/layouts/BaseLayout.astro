@@ -1,0 +1,81 @@
+---
+import Header from '../components/Header.astro';
+import { site } from '../data/site';
+import '@fontsource-variable/inter';
+import '@fontsource/sora/600.css';
+import '@fontsource/sora/700.css';
+import '@fontsource/jetbrains-mono/500.css';
+import '../styles/global.css';
+
+const ogImageUrl = new URL(site.ogImage, site.url).toString();
+
+const jsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'Person',
+    name: site.name,
+    jobTitle: site.role,
+    url: site.url,
+    email: `mailto:${site.email}`,
+    sameAs: [site.github, site.linkedin],
+    alumniOf: {
+        '@type': 'CollegeOrUniversity',
+        name: site.alumniOf,
+    },
+    knowsAbout: site.knowsAbout,
+};
+---
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content={site.description}>
+    <title>{site.name} — AI Engineer</title>
+
+    <link rel="canonical" href={site.url}>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <link rel="manifest" href="/manifest.webmanifest">
+    <meta name="theme-color" content={site.themeColor}>
+    <meta name="color-scheme" content="dark">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content={`${site.name} — AI Engineer`}>
+    <meta property="og:description" content={site.tagline}>
+    <meta property="og:url" content={site.url}>
+    <meta property="og:image" content={ogImageUrl}>
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content={`${site.name} — AI Engineer`}>
+    <meta name="twitter:description" content={site.tagline}>
+    <meta name="twitter:image" content={ogImageUrl}>
+
+    <!-- Structured data -->
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+
+    <noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
+</head>
+<body>
+
+    <a href="#about" class="skip-link">Skip to content</a>
+
+    <Header />
+
+    <main>
+        <slot />
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p>&copy; <span id="current-year"></span> {site.name}. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="../scripts/reveal.ts"></script>
+</body>
+</html>
